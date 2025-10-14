@@ -55,54 +55,11 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  
-  /* Semantic accent system (palette-aware) */
-  --color-accent-1: var(--color-accent-1);
-  --color-accent-2: var(--color-accent-2);
-  --color-accent-3: var(--color-accent-3);
-  --color-accent-4: var(--color-accent-4);
-  --color-accent-5: var(--color-accent-5);
-  --color-accent-6: var(--color-accent-6);
-  --color-accent-7: var(--color-accent-7);
-  --color-accent-8: var(--color-accent-8);
-  --color-accent-9: var(--color-accent-9);
-  --color-accent-10: var(--color-accent-10);
-  --color-accent-11: var(--color-accent-11);
-  --color-accent-12: var(--color-accent-12);
-  
-  /* Semantic neutral system (theme-aware) */
-  --color-neutral-1: var(--color-neutral-1);
-  --color-neutral-2: var(--color-neutral-2);
-  --color-neutral-3: var(--color-neutral-3);
-  --color-neutral-4: var(--color-neutral-4);
-  --color-neutral-5: var(--color-neutral-5);
-  --color-neutral-6: var(--color-neutral-6);
-  --color-neutral-7: var(--color-neutral-7);
-  --color-neutral-8: var(--color-neutral-8);
-  --color-neutral-9: var(--color-neutral-9);
-  --color-neutral-10: var(--color-neutral-10);
-  --color-neutral-11: var(--color-neutral-11);
-  --color-neutral-12: var(--color-neutral-12);
-  
-  /* Semantic neutral alpha system */
-  --color-neutral-a1: var(--color-neutral-a1);
-  --color-neutral-a2: var(--color-neutral-a2);
-  --color-neutral-a3: var(--color-neutral-a3);
-  --color-neutral-a4: var(--color-neutral-a4);
-  --color-neutral-a5: var(--color-neutral-a5);
-  --color-neutral-a6: var(--color-neutral-a6);
-  --color-neutral-a7: var(--color-neutral-a7);
-  --color-neutral-a8: var(--color-neutral-a8);
-  --color-neutral-a9: var(--color-neutral-a9);
-  --color-neutral-a10: var(--color-neutral-a10);
-  --color-neutral-a11: var(--color-neutral-a11);
-  --color-neutral-a12: var(--color-neutral-a12);
-  
-  /* Special semantic colors */
-  --color-neutral-contrast: var(--color-neutral-contrast);
-  --color-neutral-surface: var(--color-neutral-surface);
-  --color-neutral-indicator: var(--color-neutral-indicator);
-  --color-neutral-track: var(--color-neutral-track);
+
+  /* Note: Semantic accent and neutral color systems are defined in semanticColors.css
+     and should NOT be redeclared here to avoid circular references. The @theme block
+     only maps these to Tailwind utilities if needed, but the source variables come
+     from semanticColors.css which handles palette switching via [data-palette] */
   
   /* Neutral gray system */
   --color-gray-1: var(--gray-1);

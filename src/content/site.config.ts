@@ -23,7 +23,7 @@ export const siteConfig = {
   },
   // Theme configuration
   theme: {
-    primary: 'teal', // 'teal' | 'forest' | 'banana' | 'sunset' | 'purple' | 'blue'
+    primary: 'orange', // 'teal' | 'forest' | 'banana' | 'sunset' | 'purple' | 'blue' | 'orange'
   },
   // Optional copyright settings (e.g., "2022–2025"). If omitted, current year is used.
   copyright: {

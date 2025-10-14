@@ -98,8 +98,9 @@ export default async function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased transition-colors duration-200 ease-in-out`}
       >
         <ThemeProvider
-          defaultTheme="dark" 
+          defaultTheme="dark"
           storageKey="ui-theme"
+          defaultAccent={siteConfig.theme.primary as "teal" | "mintteal" | "blue" | "purple" | "orange"}
         >
           <div className="min-h-screen flex flex-col">
             {headerContent && (
