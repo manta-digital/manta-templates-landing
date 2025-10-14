@@ -1,5 +1,5 @@
 ---
-title: "Guides & Docs"
+title: "Documentation & Guides"
 subtitle: "Comprehensive guides and documentation"
 type: "guides"
 featured: true

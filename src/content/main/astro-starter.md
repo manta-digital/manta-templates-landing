@@ -23,4 +23,3 @@ order: 2
 
 # Astro Starter Template
 
-A modern static site generator that delivers lightning-fast websites with optimal performance through island architecture.
