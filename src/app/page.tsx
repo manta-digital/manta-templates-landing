@@ -405,7 +405,7 @@ export default async function Home() {
           >
             {aboutContent && (
               <AboutCard
-                className="h-full bg-transparent text-white border-1 border-white/30"
+                className="h-full bg-transparent text-white border-1 border-white/30 [&_.prose_img]:mt-0 [&_.prose_img]:mb-3 [&_.prose_img]:rounded-lg"
                 title={aboutContent.title}
                 description={aboutContent.description}
                 avatar={aboutContent.avatar}
