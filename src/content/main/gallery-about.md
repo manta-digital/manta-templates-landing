@@ -1,6 +1,6 @@
 ---
 title: "Erik Corkran"
-description: "I build tools for AI agents"
+description: "Not a to-do app"
 avatar: "/image/avatar.png"
 socials:
   - platform: github
@@ -11,6 +11,9 @@ socials:
     url: "erik@erikcorkran.com"
 ---
 
-I've been a CTO, a consultant, and an independent developer. Now I build tools that let AI agents take on large software projects, many of them in the enterprise space. [Squadron](https://github.com/ecorkran/squadron) runs their pipelines, and [Amoeba](https://github.com/ecorkran/amoeba) answers the routine questions they'd otherwise stop on.
+![Erik Corkran dropping headfirst through whitewater on a riverboard, in a red helmet](/image/horns-of-god.jpg)
+*Horns of God, Nantahala Cascades. He asked if I was going to run it. I said yes. Photo: Paul Parsons*
 
-I also built a [market data platform](https://github.com/manta-digital/trading-data) with more than seven billion rows and a [flocking simulation](https://github.com/ecorkran/migratory) that runs 25,000 entities at 90 ticks a second. Manta Templates was one of the first big things I made with AI, and you're looking at it.
+I've worked remote since 1997. In 1999 that meant snowboarding 100 days a year and still shipping the work. At 51 I ran a rapid called Horns of God headfirst on a riverboard, and at 56 I got my first AI engineer job.
+
+We have the best tools that have ever existed, and people use them to write to-do lists. I built [Squadron](https://github.com/ecorkran/squadron), which marches fleets of agents through enterprise-sized projects, and [Amoeba](https://github.com/ecorkran/amoeba), which answers their questions so they'll quit asking me. I also made the page you're looking at. That was the warm-up.
