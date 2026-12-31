@@ -1,16 +1,16 @@
 ---
-title: "About Me"
-description: "Building clean, content-driven apps with modern tooling."
+title: "Erik Corkran"
+description: "AI Tools for Everyone"
 avatar: "/image/avatar.png"
 socials:
   - platform: github
     url: "https://github.com/manta-digital"
   - platform: linkedin
-    url: "https://www.linkedin.com/in/erikcorkran"
+    url: "https://www.linkedin.com/in/erikcorkran/"
   - platform: mail
-    url: "banana@example.com"
+    url: "erik@erikcorkran.com"
 ---
 
-I'm a passionate full-stack developer with over 5 years of experience building web applications. I love working with React, TypeScript, and modern web technologies.
+I made Manta Templates: the cards, the themes, and the page you're looking at. [My own site](https://www.erikcorkran.com) is built with it too.
 
-When I'm not coding, you can find me hiking, reading tech blogs, or contributing to open source projects.
+I learned BASIC on an early Apple computer. Now I make practical tools for building software with AI, the most powerful and fascinating technology ever created. It's up to us to make sure everyone gets the benefits.
