@@ -375,7 +375,12 @@ const CosineTerrainCard: React.FC<CosineTerrainCardProps> = ({ className, varian
   const TILE_RECYCLING_THRESHOLD = 3.5;
   const TILE_BUFFER_DISTANCE = 1.5;
   const GAP_DETECTION_ENABLED = false;
-  const MAX_TILES_PER_FRAME_RECYCLE = 5;
+  const MIN_TILES_PER_FRAME_RECYCLE = 5;
+  // Recycle up to this many times the tiles the camera passes, so any backlog shrinks
+  const RECYCLE_HEADROOM = 2;
+  // Longest step a single frame may take. After a pause (display sleep, stalled frames) an
+  // uncapped step carries the camera past all the terrain and leaves the card empty.
+  const MAX_FRAME_SECONDS = 0.1;
 
   const calculateOptimalTilesX = (viewportWidth: number, viewportHeight: number): number => {
     const viewWidth = 2 * Math.tan((cfg.camera.fov * Math.PI / 180) / 2) * cfg.camera.cameraFarPlane;
@@ -728,7 +733,7 @@ const CosineTerrainCard: React.FC<CosineTerrainCardProps> = ({ className, varian
     const animate = (nowHighRes?: number) => {
       frameId = requestAnimationFrame(animate);
       const now = typeof nowHighRes === 'number' ? nowHighRes : performance.now();
-      const delta = (now - lastTime) / 1000;
+      const delta = Math.min((now - lastTime) / 1000, MAX_FRAME_SECONDS);
       lastTime = now;
       updateFps(now);
       camera.position.z -= delta * cfg.camera.speed;
@@ -738,6 +743,12 @@ const CosineTerrainCard: React.FC<CosineTerrainCardProps> = ({ className, varian
         camera.position.y = cfg.camera.cameraHeight;
       }
       let recycledThisFrame = 0;
+      // Slow frames cover more ground, so they have to recycle more tiles to keep up
+      const rowsPassed = (delta * cfg.camera.speed) / cfg.terrain.terrainScale;
+      const maxRecycledThisFrame = Math.max(
+        MIN_TILES_PER_FRAME_RECYCLE,
+        Math.ceil(rowsPassed * actualTilesX * RECYCLE_HEADROOM),
+      );
       const maybeLogProgress = (nowMsLocal: number, deltaSec: number) => {
         if (!(cfg.perf.showTerrainLogs && process.env.NODE_ENV !== 'production')) return;
         const shouldLog = Math.floor(nowMsLocal / 5000) !== Math.floor((nowMsLocal - deltaSec * 1000) / 5000);
@@ -758,7 +769,7 @@ const CosineTerrainCard: React.FC<CosineTerrainCardProps> = ({ className, varian
       const len = terrainTiles.length;
       const chunk = Math.max(8, Math.min(cfg.perf.recycleChunkSize, len));
       for (let k = 0; k < chunk; k++) {
-        if (recycledThisFrame >= MAX_TILES_PER_FRAME_RECYCLE) break;
+        if (recycledThisFrame >= maxRecycledThisFrame) break;
         const idx = (scanIndex + k) % len;
         const tile = terrainTiles[idx];
         const recycleThreshold = cfg.terrain.terrainScale * TILE_RECYCLING_THRESHOLD;
